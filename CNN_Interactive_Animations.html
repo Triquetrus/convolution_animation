@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNN Convolution – Interactive Animations | Salman Bagwan | RIT</title>
+<style>
+  :root {
+    --navy: #1A237E; --blue: #2E75B6; --light: #EEF2FF;
+    --green: #1B5E20; --accent: #FF6F00; --bg: #F7F9FF;
+    --card: #FFFFFF; --border: #C5CAE9; --text: #1C1C1C; --sub: #555;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Palatino Linotype', Georgia, serif; background: var(--bg); color: var(--text); }
+  header { background: var(--navy); color: white; padding: 20px 32px; }
+  header h1 { font-size: 1.5rem; }
+  header p { font-size: 0.9rem; opacity: .75; margin-top: 4px; }
+  nav { display: flex; gap: 8px; padding: 14px 32px; background: white; border-bottom: 2px solid var(--border); flex-wrap: wrap; }
+  nav button { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 8px 18px; cursor: pointer; font-family: inherit; font-size: .9rem; color: var(--navy); transition: .2s; }
+  nav button.active, nav button:hover { background: var(--blue); color: white; border-color: var(--blue); }
+  .section { display: none; padding: 28px 32px; max-width: 1000px; margin: 0 auto; }
+  .section.active { display: block; }
+  h2 { font-size: 1.4rem; color: var(--navy); border-bottom: 2px solid var(--blue); padding-bottom: 6px; margin-bottom: 16px; }
+  h3 { font-size: 1.1rem; color: var(--blue); margin: 16px 0 8px; }
+  p { line-height: 1.7; color: var(--sub); margin-bottom: 10px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; align-items: center; }
+  button.btn { background: var(--blue); color: white; border: none; border-radius: 6px; padding: 9px 22px; cursor: pointer; font-size: .9rem; font-family: inherit; transition: .15s; }
+  button.btn:hover { background: var(--navy); }
+  button.btn.secondary { background: var(--light); color: var(--navy); border: 1px solid var(--border); }
+  button.btn.secondary:hover { background: var(--border); }
+  .grid-wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
+  .matrix-label { font-size: .75rem; font-weight: bold; color: var(--navy); text-align: center; margin-bottom: 6px; letter-spacing: .5px; }
+  .matrix { display: inline-grid; border: 2px solid var(--navy); border-radius: 4px; overflow: hidden; }
+  .cell { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: bold; transition: background .3s, color .3s; border: 1px solid #dce3f0; background: white; }
+  .cell.highlight { background: #FFF9C4 !important; border-color: var(--accent) !important; }
+  .cell.kernel-active { background: #E8F5E9; border-color: #43A047 !important; }
+  .cell.output-active { background: #E3F2FD; border-color: var(--blue) !important; }
+  .cell.relu-zero { background: #FFEBEE; color: #B71C1C; }
+  .cell.relu-pos { background: #E8F5E9; color: var(--green); }
+  .arrow { font-size: 1.8rem; color: var(--blue); display: flex; align-items: center; padding: 0 4px; }
+  .step-info { background: var(--light); border-left: 4px solid var(--blue); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: .92rem; min-height: 44px; }
+  .formula-box { background: #F0F4FF; border: 1px solid var(--border); border-radius: 6px; padding: 12px 18px; font-family: 'Courier New', monospace; font-size: .95rem; color: var(--navy); margin: 8px 0; }
+  .progress-bar { background: #E0E0E0; border-radius: 4px; height: 8px; margin: 8px 0; overflow: hidden; }
+  .progress-fill { background: linear-gradient(90deg, var(--blue), var(--navy)); height: 100%; transition: width .4s; border-radius: 4px; }
+  .speed-label { font-size: .85rem; color: var(--sub); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--sub); }
+  .legend-dot { width: 16px; height: 16px; border-radius: 3px; }
+  /* ReLU chart */
+  .relu-graph { width: 100%; max-width: 420px; height: 200px; }
+  /* History table */
+  table.history { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  table.history th { background: var(--navy); color: white; padding: 7px 10px; }
+  table.history td { padding: 6px 10px; border-bottom: 1px solid #e0e4f0; }
+  table.history tr:nth-child(even) td { background: var(--light); }
+  .badge { display: inline-block; background: var(--accent); color: white; border-radius: 12px; padding: 2px 10px; font-size: .78rem; margin-left: 6px; }
+  /* Complexity chart */
+  .bar-chart { display: flex; align-items: flex-end; gap: 12px; height: 160px; padding: 10px 0; }
+  .bar-group { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .bar { width: 40px; background: var(--blue); border-radius: 4px 4px 0 0; transition: height .6s; }
+  .bar-label { font-size: .75rem; color: var(--sub); text-align: center; max-width: 60px; }
+  /* Pool */
+  .pool-cell { background: var(--light); }
+  .pool-max { background: #C8E6C9; font-weight: bold; color: var(--green); }
+  @media(max-width:600px){
+    .section { padding: 16px; }
+    nav { padding: 10px 16px; }
+    .cell { width: 38px; height: 38px; font-size: .88rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>CNN Image Convolution — Interactive Animations</h1>
+  <p>Salman Riyajulkarim Bagwan &nbsp;|&nbsp; Roll No: 2553016 &nbsp;|&nbsp; RIT Rajaramnagar &nbsp;|&nbsp; CS234/CS238 — Design and Analysis of Algorithms</p>
+</header>
+<nav>
+  <button class="active" onclick="show('conv')">① Convolution</button>
+  <button onclick="show('relu')">② ReLU Activation</button>
+  <button onclick="show('pool')">③ Max Pooling</button>
+  <button onclick="show('pipeline')">④ Full Pipeline</button>
+  <button onclick="show('complexity')">⑤ Complexity</button>
+  <button onclick="show('kernels')">⑥ Kernel Explorer</button>
+</nav>
+
+<!-- =================== SECTION 1: CONVOLUTION =================== -->
+<div id="conv" class="section active">
+  <h2>① 2D Convolution — Step-by-Step</h2>
+  <p>Watch the 3×3 kernel slide over the 5×5 input image. Each highlighted region produces one value in the output feature map. The computation is shown live at every step.</p>
+  <div class="card">
+    <div class="controls">
+      <button class="btn" id="convPlayBtn" onclick="toggleConv()">▶ Play</button>
+      <button class="btn secondary" onclick="resetConv()">↺ Reset</button>
+      <label class="speed-label">Speed: <input type="range" id="convSpeed" min="200" max="1800" value="900" step="100" style="vertical-align:middle;width:100px"> </label>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="convProgress" style="width:0%"></div></div>
+    <div class="step-info" id="convInfo">Press Play to start the animation.</div>
+    <div class="grid-wrap" style="margin-top:16px">
+      <div><div class="matrix-label">INPUT IMAGE (5×5)</div><div class="matrix" id="inputMatrix" style="grid-template-columns:repeat(5,46px)"></div></div>
+      <div class="arrow">✕</div>
+      <div><div class="matrix-label">KERNEL (3×3)</div><div class="matrix" id="kernelMatrix" style="grid-template-columns:repeat(3,46px)"></div></div>
+      <div class="arrow">=</div>
+      <div><div class="matrix-label">FEATURE MAP (3×3)</div><div class="matrix" id="outputMatrix" style="grid-template-columns:repeat(3,46px)"></div></div>
+    </div>
+    <div class="formula-box" id="convFormula">O[i][j] = Σ Σ I[i+m][j+n] × K[m][n]</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#FFF9C4;border:1px solid orange"></div> Active image region</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E8F5E9;border:1px solid green"></div> Kernel</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E3F2FD;border:1px solid steelblue"></div> Current output cell</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Computation History</h3>
+    <table class="history" id="convHistory">
+      <thead><tr><th>Position</th><th>Region</th><th>Calculation</th><th>O[i][j]</th></tr></thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- =================== SECTION 2: RELU =================== -->
+<div id="relu" class="section">
+  <h2>② ReLU Activation — Zeroing Negatives</h2>
+  <p>After convolution, ReLU replaces every negative value with 0. Only positive activations — true feature detections — pass through to the next layer.</p>
+  <div class="card">
+    <div class="controls">
+      <button class="btn" onclick="applyRelu()">▶ Apply ReLU</button>
+      <button class="btn secondary" onclick="resetRelu()">↺ Reset</button>
+    </div>
+    <div class="grid-wrap" style="margin-top:16px">
+      <div>
+        <div class="matrix-label">BEFORE ReLU</div>
+        <div class="matrix" id="reluBefore" style="grid-template-columns:repeat(3,46px)"></div>
+      </div>
+      <div class="arrow">→</div>
+      <div>
+        <div class="matrix-label">AFTER ReLU</div>
+        <div class="matrix" id="reluAfter" style="grid-template-columns:repeat(3,46px)"></div>
+      </div>
+    </div>
+    <div class="step-info" id="reluInfo">Press Apply ReLU to see the transformation.</div>
+    <div class="formula-box">ReLU(x) = max(0, x) &nbsp;→&nbsp; Negative → 0, Positive stays unchanged</div>
+    <canvas class="relu-graph" id="reluCanvas"></canvas>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#FFEBEE;border:1px solid red"></div> Negative → zeroed out</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E8F5E9;border:1px solid green"></div> Positive → unchanged</div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== SECTION 3: MAX POOLING =================== -->
+<div id="pool" class="section">
+  <h2>③ Max Pooling (2×2) — Spatial Downsampling</h2>
+  <p>Max pooling reduces the feature map by keeping only the largest value within each 2×2 window. This provides spatial invariance and reduces computation.</p>
+  <div class="card">
+    <div class="controls">
+      <button class="btn" id="poolPlayBtn" onclick="togglePool()">▶ Animate</button>
+      <button class="btn secondary" onclick="resetPool()">↺ Reset</button>
+    </div>
+    <div class="grid-wrap" style="margin-top:16px">
+      <div>
+        <div class="matrix-label">INPUT (4×4)</div>
+        <div class="matrix" id="poolInput" style="grid-template-columns:repeat(4,46px)"></div>
+      </div>
+      <div class="arrow">→</div>
+      <div>
+        <div class="matrix-label">OUTPUT (2×2)</div>
+        <div class="matrix" id="poolOutput" style="grid-template-columns:repeat(2,46px)"></div>
+      </div>
+    </div>
+    <div class="step-info" id="poolInfo">Press Animate to see 2×2 max pooling.</div>
+    <div class="formula-box">O[i][j] = max( region[2i:2i+2, 2j:2j+2] ) &nbsp;→&nbsp; Keeps maximum, discards rest</div>
+  </div>
+</div>
+
+<!-- =================== SECTION 4: FULL PIPELINE =================== -->
+<div id="pipeline" class="section">
+  <h2>④ Full CNN Pipeline Walkthrough</h2>
+  <p>This animation walks through the complete CNN forward pass: Input → Convolution → ReLU → Max Pooling → Feature Vector.</p>
+  <div class="card">
+    <div class="controls">
+      <button class="btn" onclick="nextPipelineStep()">▶ Next Step</button>
+      <button class="btn secondary" onclick="resetPipeline()">↺ Reset</button>
+    </div>
+    <div id="pipelineViz" style="display:flex;gap:0;align-items:center;flex-wrap:wrap;justify-content:center;margin:16px 0;"></div>
+    <div class="step-info" id="pipelineInfo">Press Next Step to begin the CNN pipeline walkthrough.</div>
+    <div class="progress-bar"><div class="progress-fill" id="pipelineProgress" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- =================== SECTION 5: COMPLEXITY =================== -->
+<div id="complexity" class="section">
+  <h2>⑤ Algorithmic Complexity Comparison</h2>
+  <p>Visualize how operation counts scale with image size. Drag the slider to compare Brute Force O(n⁴), Standard Convolution O(n²k²), and FFT-based O(n² log n) approaches.</p>
+  <div class="card">
+    <label><strong>Image size n =</strong> <span id="nVal">10</span> &nbsp;(n×n pixels)</label>
+    <input type="range" id="nSlider" min="4" max="64" value="10" step="1" style="width:260px;margin:10px 0;display:block" oninput="updateComplexity()">
+    <div class="bar-chart" id="complexityChart"></div>
+    <div class="formula-box" id="complexityFormula">n=10: Brute Force = 10,000 | Standard = 900 | FFT ≈ 332</div>
+    <p style="margin-top:10px"><strong>Key insight:</strong> Standard convolution (O(n²k²) with k=3) is dramatically more efficient than brute force for all practical image sizes. FFT becomes advantageous only for very large kernels (k > √(log n²)).</p>
+  </div>
+  <div class="card">
+    <h3>Complexity Summary Table</h3>
+    <table class="history">
+      <thead><tr><th>Approach</th><th>Time Complexity</th><th>Space</th><th>Best For</th></tr></thead>
+      <tbody>
+        <tr><td>Brute Force</td><td>O(H²×W²)</td><td>Very High</td><td>Demos only</td></tr>
+        <tr><td><strong>Sliding-Window Conv</strong> <span class="badge">USED IN REPORT</span></td><td><strong>O(H×W×k²)</strong></td><td>O(n²)</td><td>All practical CNNs (k ≤ 11)</td></tr>
+        <tr><td>FFT-based Conv</td><td>O(H×W×log(HW))</td><td>Medium</td><td>Large kernels (k > 15)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- =================== SECTION 6: KERNEL EXPLORER =================== -->
+<div id="kernels" class="section">
+  <h2>⑥ Kernel Explorer — Apply Different Filters</h2>
+  <p>Select a kernel type and apply it to see how the feature map changes. This demonstrates how different kernel weights detect different spatial features.</p>
+  <div class="card">
+    <div class="controls">
+      <select id="kernelSelect" style="padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:.9rem;background:white;" onchange="loadKernel()">
+        <option value="vedge">Vertical Edge Detector</option>
+        <option value="hedge">Horizontal Edge Detector (Sobel-Y)</option>
+        <option value="sobel">Sobel-X (Vertical Edges)</option>
+        <option value="blur">Box Blur (Low-pass)</option>
+        <option value="sharpen">Sharpen</option>
+        <option value="laplace">Laplacian (All Edges)</option>
+      </select>
+      <button class="btn" onclick="applyKernel()">▶ Apply Kernel</button>
+      <button class="btn secondary" onclick="resetKernelExplorer()">↺ Reset</button>
+    </div>
+    <div class="step-info" id="kernelInfo">Select a kernel and press Apply Kernel.</div>
+    <div class="grid-wrap" style="margin-top:16px">
+      <div><div class="matrix-label">KERNEL (3×3)</div><div class="matrix" id="explorerKernel" style="grid-template-columns:repeat(3,46px)"></div></div>
+      <div class="arrow">⊛</div>
+      <div><div class="matrix-label">INPUT (5×5)</div><div class="matrix" id="explorerInput" style="grid-template-columns:repeat(5,46px)"></div></div>
+      <div class="arrow">=</div>
+      <div><div class="matrix-label">FEATURE MAP (3×3)</div><div class="matrix" id="explorerOutput" style="grid-template-columns:repeat(3,46px)"></div></div>
+    </div>
+    <div class="formula-box" id="kernelFormula"></div>
+  </div>
+</div>
+
+<script>
+// ======================= DATA =======================
+const INPUT = [[1,2,0,1,3],[0,1,3,2,1],[2,0,1,0,2],[1,3,2,1,0],[0,1,0,2,1]];
+const KERNEL = [[1,0,-1],[1,0,-1],[1,0,-1]];
+const EXPECTED_OUT = [[-1,0,3],[-1,1,3],[-2,2,2]];
+
+const KERNELS = {
+  vedge: { name:"Vertical Edge", k:[[1,0,-1],[1,0,-1],[1,0,-1]], desc:"Detects left-to-right intensity transitions (vertical edges)" },
+  hedge: { name:"Sobel-Y (Horiz Edge)", k:[[-1,-2,-1],[0,0,0],[1,2,1]], desc:"Detects top-to-bottom transitions (horizontal edges)" },
+  sobel: { name:"Sobel-X (Vert Edge)", k:[[-1,0,1],[-2,0,2],[-1,0,1]], desc:"Enhanced vertical edge detection with center-weighting" },
+  blur:  { name:"Box Blur", k:[[1,1,1],[1,1,1],[1,1,1]], desc:"Averages all 9 neighbors equally — smooths noise" },
+  sharpen:{ name:"Sharpen", k:[[0,-1,0],[-1,5,-1],[0,-1,0]], desc:"Amplifies differences from neighbors — enhances edges" },
+  laplace:{ name:"Laplacian", k:[[0,1,0],[1,-4,1],[0,1,0]], desc:"Detects edges in all directions by computing second derivative" }
+};
+
+// ======================= SECTION NAVIGATION =======================
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// ======================= MATRIX RENDER =======================
+function makeMatrix(containerId, data, rows, cols, extraClass='') {
+  const el = document.getElementById(containerId);
+  el.style.gridTemplateColumns = `repeat(${cols},46px)`;
+  el.innerHTML = '';
+  for(let i=0;i<rows;i++) for(let j=0;j<cols;j++){
+    const c=document.createElement('div');
+    c.className='cell '+extraClass;
+    c.id=containerId+'_'+i+'_'+j;
+    c.textContent = (data[i] && data[i][j] !== undefined && data[i][j] !== null) ? data[i][j] : '';
+    el.appendChild(c);
+  }
+}
+
+function setCell(containerId, i, j, val, cls='') {
+  const el = document.getElementById(containerId+'_'+i+'_'+j);
+  if(!el) return;
+  if(val !== null && val !== undefined) el.textContent = val;
+  if(cls) el.className = 'cell '+cls;
+}
+
+function clearHighlights(containerId, rows, cols) {
+  for(let i=0;i<rows;i++) for(let j=0;j<cols;j++){
+    const el = document.getElementById(containerId+'_'+i+'_'+j);
+    if(el) el.classList.remove('highlight','kernel-active','output-active','relu-zero','relu-pos','pool-max','pool-cell');
+  }
+}
+
+// ======================= CONVOLUTION =======================
+let convStep=0, convPlaying=false, convTimer=null;
+const convPositions=[];
+for(let i=0;i<3;i++) for(let j=0;j<3;j++) convPositions.push([i,j]);
+
+function initConv(){
+  makeMatrix('inputMatrix', INPUT, 5, 5);
+  makeMatrix('kernelMatrix', KERNEL, 3, 3, 'kernel-active');
+  makeMatrix('outputMatrix', Array(3).fill(null).map(()=>Array(3).fill('')), 3, 3);
+  document.getElementById('convInfo').textContent='Press Play to start the animation.';
+  document.getElementById('convProgress').style.width='0%';
+  document.getElementById('convFormula').textContent='O[i][j] = Σ Σ I[i+m][j+n] × K[m][n]';
+  document.getElementById('historyBody').innerHTML='';
+  convStep=0;
+}
+
+function convDoStep(){
+  if(convStep>=9){ convPlaying=false; clearInterval(convTimer); document.getElementById('convPlayBtn').textContent='▶ Play'; document.getElementById('convInfo').textContent='✅ Convolution complete! All 9 output values computed.'; return; }
+  const [ci,cj]=convPositions[convStep];
+  clearHighlights('inputMatrix',5,5);
+  clearHighlights('outputMatrix',3,3);
+  for(let m=0;m<3;m++) for(let n=0;n<3;n++) setCell('inputMatrix',ci+m,cj+n,null,'highlight');
+  setCell('outputMatrix',ci,cj,null,'output-active');
+  const val=EXPECTED_OUT[ci][cj];
+  setCell('outputMatrix',ci,cj,val,'output-active');
+  let parts=[];
+  for(let m=0;m<3;m++) for(let n=0;n<3;n++) parts.push(`${INPUT[ci+m][cj+n]}×${KERNEL[m][n]}`);
+  const sum=parts.map(p=>eval(p.replace('×','*'))).reduce((a,b)=>a+b,0);
+  document.getElementById('convFormula').textContent=`O[${ci}][${cj}] = ${parts.join(' + ')} = ${sum}`;
+  document.getElementById('convInfo').textContent=`Step ${convStep+1}/9: Position (${ci},${cj}) → Sum = ${sum}`;
+  document.getElementById('convProgress').style.width=`${((convStep+1)/9)*100}%`;
+  const tb=document.getElementById('historyBody');
+  const tr=document.createElement('tr');
+  const regionStr=`(${ci}:${ci+2}, ${cj}:${cj+2})`;
+  tr.innerHTML=`<td>(${ci}, ${cj})</td><td>${regionStr}</td><td style="font-family:monospace;font-size:.8rem">${sum}</td><td><strong>${sum}</strong></td>`;
+  tb.insertBefore(tr,tb.firstChild);
+  convStep++;
+}
+
+function toggleConv(){
+  if(convPlaying){ convPlaying=false; clearInterval(convTimer); document.getElementById('convPlayBtn').textContent='▶ Play'; return; }
+  if(convStep>=9){ resetConv(); }
+  convPlaying=true;
+  document.getElementById('convPlayBtn').textContent='⏸ Pause';
+  const speed=()=>parseInt(document.getElementById('convSpeed').value);
+  convDoStep();
+  convTimer=setInterval(()=>{ convDoStep(); if(convStep>=9){ convPlaying=false; clearInterval(convTimer); document.getElementById('convPlayBtn').textContent='▶ Play'; }}, speed());
+}
+
+function resetConv(){ convPlaying=false; clearInterval(convTimer); document.getElementById('convPlayBtn').textContent='▶ Play'; initConv(); }
+
+// ======================= RELU =======================
+function initRelu(){
+  const before=[[-1,0,3],[-1,1,3],[-2,2,2]];
+  makeMatrix('reluBefore',before,3,3);
+  makeMatrix('reluAfter',Array(3).fill(null).map(()=>Array(3).fill('')),3,3);
+  for(let i=0;i<3;i++) for(let j=0;j<3;j++){
+    const v=before[i][j];
+    setCell('reluBefore',i,j,v, v<0?'relu-zero':'relu-pos');
+  }
+  document.getElementById('reluInfo').textContent='Press Apply ReLU to see the transformation.';
+  drawReluGraph();
+}
+
+let reluDone=false;
+function applyRelu(){
+  if(reluDone) return;
+  const before=[[-1,0,3],[-1,1,3],[-2,2,2]];
+  let delay=0;
+  for(let i=0;i<3;i++) for(let j=0;j<3;j++){
+    (function(ii,jj,v){ setTimeout(()=>{
+      const out=Math.max(0,v);
+      setCell('reluAfter',ii,jj,out, out===0?'relu-zero':'relu-pos');
+      document.getElementById('reluInfo').textContent=`ReLU(${v}) = max(0,${v}) = ${out}${out===0?' → zeroed out (negative)':' → unchanged (positive)'}`;
+    }, delay); })(i,j,before[i][j]);
+    delay+=300;
+  }
+  setTimeout(()=>{ document.getElementById('reluInfo').textContent='✅ ReLU applied: all negatives are now zero. Only real feature detections remain.'; },delay);
+  reluDone=true;
+}
+
+function resetRelu(){ reluDone=false; initRelu(); }
+
+function drawReluGraph(){
+  const canvas=document.getElementById('reluCanvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=420; canvas.height=200;
+  ctx.clearRect(0,0,420,200);
+  const cx=140, cy=100, scale=14;
+  ctx.strokeStyle='#ccc'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(20,cy); ctx.lineTo(400,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,10); ctx.lineTo(cx,190); ctx.stroke();
+  ctx.strokeStyle='#1A237E'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(20,cy); ctx.lineTo(cx,cy);
+  ctx.moveTo(cx,cy); ctx.lineTo(400,cy-scale*(400-cx)/scale*0.7);
+  ctx.stroke();
+  ctx.strokeStyle='#2E75B6'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(20,cy);
+  ctx.lineTo(cx,cy);
+  ctx.lineTo(400, cy-(260*0.7));
+  ctx.stroke();
+  ctx.fillStyle='#555'; ctx.font='13px serif';
+  ctx.fillText('ReLU(x) = max(0,x)',10,24);
+  ctx.fillStyle='#B71C1C'; ctx.fillText('Negative region → 0',30,cy+30);
+  ctx.fillStyle='#1B5E20'; ctx.fillText('Positive region → unchanged',cx+10,cy-40);
+}
+
+// ======================= MAX POOLING =======================
+const POOL_IN=[[3,1,2,4],[0,5,1,2],[2,1,3,0],[4,2,0,1]];
+let poolStep=0,poolPlaying=false,poolTimer=null;
+const poolRegions=[[0,0],[0,1],[1,0],[1,1]];
+
+function initPool(){
+  makeMatrix('poolInput',POOL_IN,4,4);
+  makeMatrix('poolOutput',Array(2).fill(null).map(()=>Array(2).fill('')),2,2);
+  document.getElementById('poolInfo').textContent='Press Animate to see 2×2 max pooling.';
+  poolStep=0;
+}
+
+function poolDoStep(){
+  if(poolStep>=4){ document.getElementById('poolInfo').textContent='✅ Max pooling complete. Spatial dimensions halved, maximum activations retained.'; clearInterval(poolTimer); poolPlaying=false; document.getElementById('poolPlayBtn').textContent='▶ Animate'; return; }
+  clearHighlights('poolInput',4,4);
+  const [ri,rj]=poolRegions[poolStep];
+  const vals=[];
+  for(let i=0;i<2;i++) for(let j=0;j<2;j++){
+    const v=POOL_IN[ri*2+i][rj*2+j];
+    vals.push(v);
+    setCell('poolInput',ri*2+i,rj*2+j,null,'highlight');
+  }
+  const maxV=Math.max(...vals);
+  for(let i=0;i<2;i++) for(let j=0;j<2;j++){
+    const v=POOL_IN[ri*2+i][rj*2+j];
+    if(v===maxV) setCell('poolInput',ri*2+i,rj*2+j,null,'pool-max');
+  }
+  setCell('poolOutput',ri,rj,maxV,'output-active');
+  document.getElementById('poolInfo').textContent=`Window (${ri},${rj}): values=${vals.join(', ')} → max = ${maxV}`;
+  poolStep++;
+}
+
+function togglePool(){
+  if(poolPlaying){ poolPlaying=false; clearInterval(poolTimer); document.getElementById('poolPlayBtn').textContent='▶ Animate'; return; }
+  if(poolStep>=4) resetPool();
+  poolPlaying=true; document.getElementById('poolPlayBtn').textContent='⏸ Pause';
+  poolDoStep();
+  poolTimer=setInterval(()=>{ poolDoStep(); if(poolStep>=4){ clearInterval(poolTimer); poolPlaying=false; document.getElementById('poolPlayBtn').textContent='▶ Animate'; } },1000);
+}
+function resetPool(){ poolPlaying=false; clearInterval(poolTimer); document.getElementById('poolPlayBtn').textContent='▶ Animate'; initPool(); }
+
+// ======================= PIPELINE =======================
+let pStep=0;
+const pipeSteps=[
+  { label:'Input Image', desc:'A 5×5 grayscale image is fed into the network. Each cell represents a pixel intensity value from 0–255.', stage:'input' },
+  { label:'Convolution', desc:'A 3×3 kernel slides over the image, computing dot products at each position. Output: 3×3 feature map.', stage:'conv' },
+  { label:'ReLU Activation', desc:'All negative values in the feature map are zeroed. This introduces non-linearity and removes noise.', stage:'relu' },
+  { label:'Max Pooling', desc:'2×2 pooling reduces the feature map while retaining the strongest activations. Translation invariance achieved.', stage:'pool' },
+  { label:'Flatten', desc:'The pooled feature map is flattened into a 1D vector. Ready for the fully connected classification layer.', stage:'flatten' },
+  { label:'Output', desc:'The FC layer maps the feature vector to class scores. The highest score is the prediction (e.g., "vertical edge detected").', stage:'output' }
+];
+
+function drawPipeline(){
+  const viz=document.getElementById('pipelineViz');
+  viz.innerHTML='';
+  const colors=['#1A237E','#2E75B6','#1B5E20','#6A1B9A','#E65100','#B71C1C'];
+  pipeSteps.forEach((s,i)=>{
+    const active=i<pStep;
+    const current=i===pStep-1;
+    const box=document.createElement('div');
+    box.style.cssText=`display:flex;flex-direction:column;align-items:center;gap:4px;opacity:${active?1:0.3};transition:opacity .4s;`;
+    const rect=document.createElement('div');
+    rect.style.cssText=`background:${active?colors[i]:'#ccc'};color:white;padding:10px 14px;border-radius:8px;text-align:center;font-size:.82rem;font-weight:bold;min-width:80px;border:3px solid ${current?'#FFD700':'transparent'};transition:all .4s;`;
+    rect.textContent=s.label;
+    box.appendChild(rect);
+    viz.appendChild(box);
+    if(i<5){
+      const arr=document.createElement('div');
+      arr.style.cssText=`font-size:1.4rem;color:${active?'var(--blue)':'#ccc'};padding:0 2px;transition:color .4s;`;
+      arr.textContent='→';
+      viz.appendChild(arr);
+    }
+  });
+}
+
+function nextPipelineStep(){
+  if(pStep>=pipeSteps.length){ resetPipeline(); return; }
+  pStep++;
+  drawPipeline();
+  document.getElementById('pipelineInfo').textContent=pipeSteps[pStep-1].desc;
+  document.getElementById('pipelineProgress').style.width=`${(pStep/pipeSteps.length)*100}%`;
+  if(pStep===pipeSteps.length) document.getElementById('pipelineInfo').textContent='✅ Full pipeline complete! Input → Features → Prediction.';
+}
+function resetPipeline(){ pStep=0; drawPipeline(); document.getElementById('pipelineInfo').textContent='Press Next Step to begin the CNN pipeline walkthrough.'; document.getElementById('pipelineProgress').style.width='0%'; }
+
+// ======================= COMPLEXITY =======================
+function updateComplexity(){
+  const n=parseInt(document.getElementById('nSlider').value);
+  const k=3;
+  document.getElementById('nVal').textContent=n;
+  const brute=n*n*n*n;
+  const standard=n*n*k*k;
+  const fft=Math.round(n*n*Math.log2(n*n));
+  const mx=Math.max(brute,standard,fft);
+  const maxH=140;
+  const chart=document.getElementById('complexityChart');
+  chart.innerHTML='';
+  const bars=[
+    {label:'Brute Force\nO(n⁴)',val:brute,color:'#B71C1C'},
+    {label:'Standard Conv\nO(n²k²)',val:standard,color:'#1B5E20'},
+    {label:'FFT Conv\nO(n² log n)',val:fft,color:'#1A237E'}
+  ];
+  bars.forEach(b=>{
+    const h=Math.max(4,Math.round((b.val/mx)*maxH));
+    const g=document.createElement('div');
+    g.className='bar-group';
+    g.innerHTML=`<div style="font-size:.78rem;color:#555;text-align:center;margin-bottom:2px">${b.val.toLocaleString()}</div><div class="bar" style="height:${h}px;background:${b.color}"></div><div class="bar-label">${b.label.replace('\n','<br>')}</div>`;
+    chart.appendChild(g);
+  });
+  document.getElementById('complexityFormula').textContent=`n=${n}: Brute Force = ${brute.toLocaleString()} | Standard (k=3) = ${standard.toLocaleString()} | FFT ≈ ${fft.toLocaleString()} ops`;
+}
+
+// ======================= KERNEL EXPLORER =======================
+const EXPLORER_IN=[[1,2,3,4,5],[2,4,6,8,1],[3,6,9,2,4],[4,8,2,5,1],[5,1,4,1,2]];
+
+function loadKernel(){
+  const key=document.getElementById('kernelSelect').value;
+  const kd=KERNELS[key];
+  makeMatrix('explorerKernel',kd.k,3,3,'kernel-active');
+  document.getElementById('kernelFormula').textContent=kd.name+': '+kd.desc;
+}
+
+function applyKernel(){
+  const key=document.getElementById('kernelSelect').value;
+  const kd=KERNELS[key];
+  const k=kd.k;
+  const out=[];
+  let maxAbs=1;
+  for(let i=0;i<3;i++){
+    out.push([]);
+    for(let j=0;j<3;j++){
+      let sum=0;
+      for(let m=0;m<3;m++) for(let n=0;n<3;n++) sum+=EXPLORER_IN[i+m][j+n]*k[m][n];
+      if(key==='blur') sum=Math.round(sum/9);
+      out[i].push(sum);
+      maxAbs=Math.max(maxAbs,Math.abs(sum));
+    }
+  }
+  makeMatrix('explorerInput',EXPLORER_IN,5,5);
+  makeMatrix('explorerOutput',out,3,3);
+  for(let i=0;i<3;i++) for(let j=0;j<3;j++){
+    const v=out[i][j];
+    const intensity=Math.floor(200*(1-Math.abs(v)/maxAbs));
+    const color=v>0?`rgb(${intensity},220,${intensity})`:v<0?`rgb(220,${intensity},${intensity})`:'rgb(240,240,240)';
+    const el=document.getElementById('explorerOutput_'+i+'_'+j);
+    if(el) el.style.background=color;
+  }
+  document.getElementById('kernelInfo').textContent=`${kd.name} applied. Green = positive activation, Red = negative activation, White = near zero.`;
+  document.getElementById('kernelFormula').textContent=kd.name+' result: max='+Math.max(...out.flat())+', min='+Math.min(...out.flat())+' | '+kd.desc;
+}
+
+function resetKernelExplorer(){
+  makeMatrix('explorerInput',EXPLORER_IN,5,5);
+  makeMatrix('explorerOutput',Array(3).fill(null).map(()=>Array(3).fill('')),3,3);
+  loadKernel();
+  document.getElementById('kernelInfo').textContent='Select a kernel and press Apply Kernel.';
+}
+
+// ======================= INIT =======================
+initConv();
+initRelu();
+initPool();
+drawPipeline();
+updateComplexity();
+loadKernel();
+makeMatrix('explorerInput',EXPLORER_IN,5,5);
+makeMatrix('explorerOutput',Array(3).fill(null).map(()=>Array(3).fill('')),3,3);
+</script>
+</body>
+</html>
