@@ -71,7 +71,7 @@
   .input-label { font-size:.75rem; font-weight:700; color:var(--navy); letter-spacing:.5px; text-transform:uppercase; margin-bottom:4px; text-align:center; }
 
   /* ── MATRIX ── */
-  .grid-wrap { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
+  .grid-wrap { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; justify-content: center; overflow-x: auto; padding-bottom: 8px; }
   .matrix-label { font-size: .72rem; font-weight: 700; color: var(--navy); text-align: center; margin-bottom: 6px; letter-spacing: .5px; text-transform:uppercase; }
   .matrix { display: inline-grid; border: 2px solid var(--navy); border-radius: 6px; overflow: hidden; }
   .cell { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; font-size: .98rem; font-weight: 700; font-family:'IBM Plex Mono',monospace; transition: background .25s, color .25s, transform .2s; border: 1px solid #d8dff2; background: white; }
@@ -110,11 +110,11 @@
   .badge { display: inline-block; background: var(--accent); color: white; border-radius: 12px; padding: 2px 10px; font-size: .75rem; margin-left: 6px; font-family:'DM Sans',sans-serif; }
 
   /* ── COMPLEXITY ── */
-  .complexity-chart-wrap { display:flex; align-items:flex-end; gap:20px; height:180px; padding:10px 0 0; }
+  .complexity-chart-wrap { display:flex; align-items:flex-end; gap:32px; height:200px; padding:24px 0 0; flex-wrap:wrap; }
   .bar-group { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .bar { width: 52px; border-radius: 6px 6px 0 0; transition: height .7s cubic-bezier(.4,0,.2,1); position:relative; }
-  .bar::after { content:attr(data-val); position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:.7rem; font-family:'IBM Plex Mono',monospace; white-space:nowrap; color:var(--sub); }
-  .bar-label { font-size: .74rem; color: var(--sub); text-align: center; max-width: 70px; line-height:1.3; }
+  .bar { width: 60px; border-radius: 6px 6px 0 0; transition: height .7s cubic-bezier(.4,0,.2,1); position:relative; }
+  .bar::after { content:attr(data-val); position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:.68rem; font-family:'IBM Plex Mono',monospace; white-space:nowrap; color:var(--sub); }
+  .bar-label { font-size: .74rem; color: var(--sub); text-align: center; max-width: 80px; line-height:1.4; }
   .bar-label strong { display:block; font-family:'IBM Plex Mono',monospace; font-size:.82rem; color:var(--navy); }
 
   /* ── COMPLEXITY FORMULA CARDS ── */
@@ -127,10 +127,39 @@
   .ccard .big-o { font-family:'IBM Plex Mono',monospace; font-size:1.3rem; font-weight:700; margin:4px 0 8px; }
   .ccard p { font-size:.8rem; margin:0; }
 
+  /* ── ITERATION EXAMPLE ── */
+  .iter-example { background:white; border:1px solid var(--border); border-radius:12px; padding:22px; margin:20px 0; }
+  .iter-example h3 { margin:0 0 14px; font-size:1rem; color:var(--navy); font-weight:600; }
+  .image-grid-wrap { display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; justify-content:center; margin:14px 0 18px; }
+  .img-matrix { display:inline-grid; border:2px solid var(--navy); border-radius:6px; overflow:hidden; }
+  .img-cell { width:38px; height:38px; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; font-family:'IBM Plex Mono',monospace; border:1px solid rgba(0,0,0,.08); transition:background .3s; }
+  .iter-bars-wrap { margin:16px 0 8px; }
+  .iter-bar-row { display:flex; align-items:center; gap:10px; margin-bottom:11px; }
+  .iter-bar-label { width:130px; font-size:.8rem; font-weight:600; flex-shrink:0; }
+  .iter-bar-track { flex:1; background:#EEF3FF; border-radius:6px; height:28px; overflow:hidden; position:relative; min-width:0; }
+  .iter-bar-fill { height:100%; border-radius:6px; display:flex; align-items:center; padding-left:10px; font-size:.75rem; font-family:'IBM Plex Mono',monospace; font-weight:700; color:white; transition:width 1s cubic-bezier(.4,0,.2,1); white-space:nowrap; overflow:hidden; }
+  .iter-count { font-size:.78rem; font-family:'IBM Plex Mono',monospace; color:var(--sub); white-space:nowrap; width:120px; flex-shrink:0; }
+  .sim-wrap { margin-top:16px; }
+  .sim-title { font-size:.88rem; font-weight:600; color:var(--navy); margin-bottom:8px; }
+  .sim-tracks { display:flex; flex-direction:column; gap:8px; }
+  .sim-row { display:flex; align-items:center; gap:10px; }
+  .sim-label { width:110px; font-size:.78rem; font-weight:600; flex-shrink:0; }
+  .sim-progress-outer { flex:1; background:#EEF3FF; border-radius:20px; height:20px; overflow:hidden; }
+  .sim-progress-inner { height:100%; border-radius:20px; width:0%; transition:width .05s linear; }
+  .sim-pct { font-size:.75rem; font-family:'IBM Plex Mono',monospace; color:var(--sub); width:44px; flex-shrink:0; text-align:right; }
+  .time-display { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }
+  .time-card { background:var(--light); border-radius:8px; padding:10px 14px; border:1px solid var(--border); }
+  .time-card .tval { font-family:'IBM Plex Mono',monospace; font-size:1.1rem; font-weight:700; }
+  .time-card .tlabel { font-size:.73rem; color:var(--sub); margin-top:2px; }
+  .kernel-highlight { background:#E3F5E8 !important; border-color:#43A047 !important; }
+  .pos-active { outline:2px solid #F5A623; }
+  .speedup-badge { display:inline-block; background:var(--green); color:white; border-radius:8px; padding:4px 10px; font-size:.78rem; font-weight:700; margin-left:6px; }
+  .iter-note { font-size:.78rem; color:var(--sub); margin-top:10px; font-style:italic; }
+
   /* ── PIPELINE ── */
-  #pipelineViz { display:flex; gap:0; align-items:center; flex-wrap:wrap; justify-content:center; margin:16px 0; }
+  #pipelineViz { display:flex; gap:0; align-items:center; flex-wrap:wrap; justify-content:center; margin:16px 0; row-gap:14px; }
   .pipe-box { display:flex; flex-direction:column; align-items:center; gap:5px; }
-  .pipe-rect { padding:12px 16px; border-radius:10px; text-align:center; font-size:.8rem; font-weight:600; min-width:90px; border:3px solid transparent; transition:all .4s; font-family:'DM Sans',sans-serif; }
+  .pipe-rect { padding:10px 14px; border-radius:10px; text-align:center; font-size:.8rem; font-weight:600; min-width:80px; max-width:100px; border:3px solid transparent; transition:all .4s; font-family:'DM Sans',sans-serif; word-break:break-word; }
   .pipe-arrow { font-size:1.4rem; padding:0 4px; transition:color .4s; }
   .pipe-desc { font-size:.68rem; color:var(--sub); max-width:88px; text-align:center; margin-top:2px; line-height:1.3; }
 
@@ -146,11 +175,41 @@
   .meaning-row { display:grid; grid-template-columns:auto 1fr; gap:10px 14px; align-items:start; font-size:.87rem; margin:6px 0; }
   .meaning-tag { font-family:'IBM Plex Mono',monospace; background:var(--navy); color:white; border-radius:5px; padding:2px 8px; font-size:.78rem; white-space:nowrap; }
 
+  /* ── METHOD TABS ── */
+  .method-tab {
+    background: white; border: 2px solid var(--border); border-radius: 8px;
+    padding: 10px 18px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: .87rem; font-weight: 600; color: var(--sub); transition: all .2s;
+    white-space: nowrap;
+  }
+  .method-tab:hover { border-color: var(--blue); color: var(--navy); }
+  .method-tab.active[id="tab-brute"] { background: #FFF1F0; border-color: #C62828; color: #C62828; }
+  .method-tab.active[id="tab-standard"] { background: #F0FFF4; border-color: #1B5E20; color: #1B5E20; }
+  .method-tab.active[id="tab-fft"] { background: #EEF3FF; border-color: #1A237E; color: #1A237E; }
+
+  /* ── ANIM CELLS ── */
+  .img-cell.anim-input   { background: #FFF8C4 !important; border-color: #F5A623 !important; box-shadow: 0 0 0 2px #F5A623; transform: scale(1.08); z-index:2; position:relative; }
+  .img-cell.anim-brute   { background: #FFCDD2 !important; border-color: #C62828 !important; }
+  .img-cell.anim-kernel  { background: #C8E6C9 !important; border-color: #1B5E20 !important; }
+  .img-cell.anim-output  { background: #B3D4FF !important; border-color: var(--blue) !important; animation: outPop .35s ease; }
+  .img-cell.anim-fft     { background: #C5CAE9 !important; border-color: #1A237E !important; animation: fftPulse .4s ease; }
+  .img-cell.anim-done    { background: #E8F5E9 !important; color: #1B5E20; }
+  @keyframes outPop  { 0%{transform:scale(1.25)} 100%{transform:scale(1)} }
+  @keyframes fftPulse{ 0%{background:#7986CB !important;} 100%{background:#C5CAE9 !important;} }
+
   @media(max-width:640px){
     .section { padding: 16px 14px; }
     nav { padding: 10px 14px; }
-    .cell,.input-cell { width: 36px; height: 36px; font-size: .82rem; }
+    .cell,.input-cell { width: 34px; height: 34px; font-size: .78rem; }
+    .img-cell { width: 30px; height: 30px; font-size: .66rem; }
     header { padding: 18px 18px; }
+    .complexity-cards { grid-template-columns: 1fr; }
+    .iter-bar-label { width: 100px; font-size:.72rem; }
+    .iter-count { width: 80px; font-size:.7rem; }
+    .sim-label { width: 90px; font-size:.7rem; }
+    .image-grid-wrap { gap: 14px; }
+    .time-display { gap: 8px; }
+    .time-card { padding: 8px 10px; }
   }
 </style>
 </head>
@@ -347,58 +406,177 @@
 
 <!-- =================== SECTION 5: COMPLEXITY =================== -->
 <div id="complexity" class="section">
-  <h2>⑤ Algorithmic Complexity Comparison</h2>
-  <p>Visualize how operation counts scale with image size. Drag the slider to compare Brute Force, Standard Convolution, and FFT-based approaches.</p>
+  <h2>⑤ Algorithmic Complexity — Example-Based Analysis</h2>
+  <p>Below we use a <strong>real 8×8 image matrix</strong> (like a small grayscale patch) with a 3×3 kernel and count the <em>actual iterations</em> each method takes to solve it. Then you can drag the slider to see how those numbers explode at larger sizes.</p>
 
   <div class="complexity-cards">
     <div class="ccard brute">
       <h4 style="color:#C62828">🔴 Brute Force</h4>
       <div class="big-o" style="color:#C62828">O(H² × W²)</div>
-      <p>For each output pixel, re-scans the entire input. Comparing every pixel pair. Impractical for any real image. <strong>For n=10: 10,000 ops.</strong></p>
+      <p>For each output pixel, compares every possible sub-image against every possible kernel position. No structure exploited. Impractical beyond tiny inputs.</p>
     </div>
     <div class="ccard standard">
       <h4 style="color:#1B5E20">🟢 Sliding-Window Conv <span class="badge">Used in CNNs</span></h4>
       <div class="big-o" style="color:#1B5E20">O(H × W × k²)</div>
-      <p>Each output pixel does only k×k multiplications (kernel area). For k=3: just 9 ops per position. <strong>Standard in all modern CNNs.</strong></p>
+      <p>Slides the kernel once per output position, doing exactly k² multiply-adds. For k=3: only 9 ops per output cell. <strong>Standard in all modern CNNs.</strong></p>
     </div>
     <div class="ccard fft">
       <h4 style="color:#1A237E">🔵 FFT-Based Conv</h4>
       <div class="big-o" style="color:#1A237E">O(H × W × log(HW))</div>
-      <p>Converts convolution to multiplication in frequency domain. Wins only when k &gt; √(log n²). Rarely used for CNNs (k ≤ 11).</p>
+      <p>Converts to frequency domain, multiplies spectra, converts back. Kernel size disappears — cost depends only on image size. Wins only for large kernels.</p>
     </div>
   </div>
 
-  <div class="card">
-    <label style="font-weight:600;color:var(--navy)">Image size n = <span id="nVal">10</span> &nbsp;(n×n pixels)</label>
-    <input type="range" id="nSlider" min="4" max="64" value="10" step="1" style="width:280px;margin:12px 0;display:block;accent-color:var(--blue)" oninput="updateComplexity()">
-    <div class="complexity-chart-wrap" id="complexityChart"></div>
-    <div class="formula-box" id="complexityFormula">n=10: Brute Force = 10,000 | Standard (k=3) = 900 | FFT ≈ 332 ops</div>
+  <!-- ===== INTERACTIVE MATRIX ANIMATION ===== -->
+  <div class="iter-example" id="matrixAnimSection">
+    <h3>🎬 Live Matrix Animation — Choose a Method and Watch It Solve</h3>
+    <p style="font-size:.86rem;color:var(--sub);margin-bottom:16px">Select a method below. The animation shows the kernel scanning over the real 8×8 image, highlights every cell involved, shows the math being done, and explains <em>why</em> the operation count leads to that complexity class.</p>
 
-    <div class="note-box blue" style="margin-top:12px">
+    <!-- METHOD SELECTOR TABS -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+      <button class="method-tab active" id="tab-brute" onclick="selectMethod('brute')">
+        🔴 Brute Force &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:.8rem">O(n⁴)</span>
+      </button>
+      <button class="method-tab" id="tab-standard" onclick="selectMethod('standard')">
+        🟢 Standard Conv &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:.8rem">O(n²k²)</span>
+      </button>
+      <button class="method-tab" id="tab-fft" onclick="selectMethod('fft')">
+        🔵 FFT-Based &nbsp;<span style="font-family:'IBM Plex Mono',monospace;font-size:.8rem">O(n²log n)</span>
+      </button>
+    </div>
+
+    <!-- METHOD DESCRIPTION BOX -->
+    <div id="methodDesc" class="note-box blue" style="margin-bottom:16px"></div>
+
+    <!-- SPEED CONTROL -->
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;background:#F4F6FF;border-radius:8px;padding:10px 14px;border:1px solid var(--border)">
+      <span style="font-size:.85rem;font-weight:600;color:var(--navy)">⚡ Animation Speed:</span>
+      <button class="btn secondary" style="padding:5px 12px;font-size:.8rem" onclick="setAnimSpeed(800)">🐢 Slow</button>
+      <button class="btn secondary" style="padding:5px 12px;font-size:.8rem" onclick="setAnimSpeed(350)">🚶 Medium</button>
+      <button class="btn secondary" style="padding:5px 12px;font-size:.8rem" onclick="setAnimSpeed(120)">🐇 Fast</button>
+      <button class="btn secondary" style="padding:5px 12px;font-size:.8rem" onclick="setAnimSpeed(30)">⚡ Turbo</button>
+      <input type="range" id="animSpeedSlider" min="20" max="1000" value="350" step="10"
+        style="width:110px;accent-color:var(--blue)" oninput="setAnimSpeed(parseInt(this.value))">
+      <span id="animSpeedLabel" style="font-size:.8rem;font-family:'IBM Plex Mono',monospace;color:var(--sub);min-width:60px">350ms</span>
+    </div>
+
+    <!-- MATRICES -->
+    <div style="overflow-x:auto;padding-bottom:8px">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;justify-content:center;min-width:min-content">
+        <div>
+          <div class="matrix-label" style="margin-bottom:6px">IMAGE (8×8)</div>
+          <div class="img-matrix" id="exImg" style="grid-template-columns:repeat(8,38px)"></div>
+          <div style="font-size:.7rem;color:var(--sub);text-align:center;margin-top:4px">pixel intensities 0–9</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:1.5rem;color:var(--blue);padding-top:60px">⊛</div>
+        <div>
+          <div class="matrix-label" style="margin-bottom:6px">KERNEL (3×3)</div>
+          <div class="img-matrix" id="exKernel" style="grid-template-columns:repeat(3,38px)"></div>
+          <div style="background:#FFF8C4;border:1px solid #F5A623;border-radius:6px;padding:7px 10px;font-size:.77rem;margin-top:8px;max-width:160px">
+            <strong>Output:</strong> (8−3+1)² = <strong>36 cells</strong>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:1.5rem;color:var(--blue);padding-top:60px">=</div>
+        <div>
+          <div class="matrix-label" style="margin-bottom:6px">OUTPUT (6×6)</div>
+          <div class="img-matrix" id="exOutput" style="grid-template-columns:repeat(6,38px)"></div>
+        </div>
+        <!-- FFT-only frequency domain panels -->
+        <div id="fftPanels" style="display:none;flex-direction:column;gap:8px;align-items:center;padding-top:4px">
+          <div style="font-size:.72rem;font-weight:700;color:#1A237E;text-align:center;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px">FFT Frequency Domain</div>
+          <canvas id="fftCanvas" width="160" height="160" style="border:2px solid #1A237E;border-radius:6px;background:#0F1C4D"></canvas>
+          <div id="fftPhaseLabel" style="font-size:.72rem;font-family:'IBM Plex Mono',monospace;color:#1A237E;text-align:center"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE COMPUTATION PANEL -->
+    <div style="margin-top:14px;background:#F0F4FF;border:1px solid var(--border);border-radius:10px;padding:14px 18px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+        <div style="font-size:.85rem;font-weight:600;color:var(--navy)" id="animStepLabel">Step 0</div>
+        <div class="progress-bar" style="flex:1;min-width:120px"><div class="progress-fill" id="animProgress" style="width:0%"></div></div>
+        <div style="font-size:.8rem;font-family:'IBM Plex Mono',monospace;color:var(--sub)" id="animOpCount">0 ops</div>
+      </div>
+      <div class="formula-box" id="animFormula" style="margin:0;font-size:.85rem;min-height:42px;word-break:break-all"></div>
+    </div>
+
+    <!-- COMPLEXITY DERIVATION -->
+    <div id="complexityDerivation" style="margin-top:14px;border-radius:10px;padding:14px 18px;border:2px solid transparent"></div>
+
+    <!-- PLAY CONTROLS -->
+    <div class="controls" style="margin-top:14px">
+      <button class="btn" id="animPlayBtn" onclick="toggleMatrixAnim()">▶ Play Animation</button>
+      <button class="btn secondary" onclick="resetMatrixAnim()">↺ Reset</button>
+      <button class="btn secondary" onclick="stepMatrixAnim()">⏭ Step</button>
+    </div>
+    <div class="step-info" id="animInfo" style="margin-top:10px">Select a method above and press Play to watch the algorithm work through the 8×8 matrix.</div>
+  </div>
+
+  <!-- ITERATION COUNTS BAR CHART -->
+  <div class="card" style="margin-top:18px">
+    <h3>📊 Actual Iteration Counts — 8×8 image, k=3</h3>
+    <div class="iter-bars-wrap" id="iterBars"></div>
+    <div class="iter-note">Brute Force = n⁴ = 8⁴ = 4,096 · Standard Conv = n²·k² = 64×9 = 576 · FFT ≈ n²·log₂(n²) = 64×6 = 384 complex ops</div>
+  </div>
+
+  <!-- GROWTH CURVE GRAPH -->
+  <div class="card" style="margin-top:0">
+    <h3>📈 Operation Count Growth Curve — n = 1 to 25</h3>
+    <p style="font-size:.86rem;color:var(--sub);margin-bottom:14px">
+      This graph plots the <strong>number of operations</strong> each method requires as image size <em>n</em> grows from 1 to 25.
+      The x-axis is image size (n×n pixels), the y-axis is operation count. Notice how <span style="color:#C62828;font-weight:600">Brute Force (red)</span> skyrockets while
+      <span style="color:#1B5E20;font-weight:600">Standard Conv (green)</span> and <span style="color:#1A237E;font-weight:600">FFT (blue)</span> stay nearly flat in comparison.
+      Hover or tap a point to see exact values.
+    </p>
+    <div style="position:relative;width:100%;max-width:700px;margin:0 auto">
+      <canvas id="growthCanvas" width="700" height="400" style="width:100%;height:auto;border-radius:8px;cursor:crosshair;border:1px solid var(--border)"></canvas>
+      <div id="growthTooltip" style="display:none;position:absolute;background:rgba(15,28,77,.92);color:white;border-radius:8px;padding:9px 13px;font-size:.78rem;font-family:'IBM Plex Mono',monospace;pointer-events:none;z-index:10;line-height:1.8;white-space:nowrap"></div>
+    </div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;justify-content:center">
+      <div style="display:flex;align-items:center;gap:7px;font-size:.83rem"><span style="width:28px;height:4px;background:#C62828;border-radius:2px;display:inline-block"></span><strong style="color:#C62828">Brute Force</strong> O(n⁴)</div>
+      <div style="display:flex;align-items:center;gap:7px;font-size:.83rem"><span style="width:28px;height:4px;background:#1B5E20;border-radius:2px;display:inline-block"></span><strong style="color:#1B5E20">Standard Conv</strong> O(n²k²)</div>
+      <div style="display:flex;align-items:center;gap:7px;font-size:.83rem"><span style="width:28px;height:4px;background:#1A237E;border-radius:2px;display:inline-block"></span><strong style="color:#1A237E">FFT-Based</strong> O(n² log n)</div>
+    </div>
+    <div class="note-box gold" style="margin-top:14px">
+      <strong>📖 How to read this graph:</strong> At n=8 (the dashed vertical line — our worked example), you can read off the y-axis that Brute Force costs 4,096 ops while Standard Conv costs only 576. The gap grows <em>exponentially</em> as n increases — by n=20, Brute Force needs 160,000 ops vs Standard Conv's 3,600. That's why O(n⁴) is labelled "impractical" for real images.
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn" onclick="downloadGrowthGraph()">⬇ Download Graph as Image</button>
+    </div>
+  </div>
+
+  <!-- SLIDER CHART -->
+  <div class="card" style="margin-top:0">
+    <label style="font-weight:600;color:var(--navy)">Scale up: Image size n = <span id="nVal">10</span> &nbsp;(n×n pixels)</label>
+    <input type="range" id="nSlider" min="4" max="256" value="10" step="1" style="width:100%;max-width:380px;margin:12px 0;display:block;accent-color:var(--blue)" oninput="updateComplexity()">
+    <div class="complexity-chart-wrap" id="complexityChart" style="overflow-x:auto"></div>
+    <div class="formula-box" id="complexityFormula"></div>
+
+    <div class="note-box blue" style="margin-top:14px">
       <strong>📐 Space Complexity:</strong>
       <ul style="margin:6px 0 0 18px;line-height:1.8;font-size:.86rem">
         <li><strong>Brute Force:</strong> O(n⁴) — stores all pairwise comparisons; memory explodes fast</li>
-        <li><strong>Sliding-Window Conv:</strong> O(n²) — only the kernel (constant k²) + output map (same size as input)</li>
-        <li><strong>FFT-Based Conv:</strong> O(n² log n) — stores intermediate frequency-domain representations</li>
+        <li><strong>Sliding-Window Conv:</strong> O(n²) — only the kernel (k² constant) + output map</li>
+        <li><strong>FFT-Based Conv:</strong> O(n² log n) — stores frequency-domain representations</li>
       </ul>
-      <strong style="display:block;margin-top:6px">Why does k not appear in FFT?</strong> FFT complexity depends on the transform size (n²), not kernel size. That's why it scales as O(n² log n) regardless of k — which is why it only wins for very large kernels.
+      <strong style="display:block;margin-top:6px">Why does k not appear in FFT?</strong> FFT complexity depends on the transform size (n²), not kernel size. That's why it scales as O(n² log n) regardless of k — only wins for large kernels.
     </div>
-
-    <p style="margin-top:10px"><strong>Key insight:</strong> Standard convolution O(n²k²) with k=3 is dramatically more efficient than brute force for all practical image sizes. FFT becomes advantageous only for very large kernels (k &gt; √(log n²) ≈ 4 for a 64×64 image).</p>
   </div>
 
   <div class="card">
     <h3>Complexity Summary Table</h3>
+    <div style="overflow-x:auto">
     <table class="history">
-      <thead><tr><th>Approach</th><th>Time Complexity</th><th>Space Complexity</th><th>Ops at n=32, k=3</th><th>Best For</th></tr></thead>
+      <thead><tr><th>Approach</th><th>Time Complexity</th><th>8×8 ops</th><th>32×32 ops</th><th>Best For</th></tr></thead>
       <tbody>
-        <tr><td>Brute Force</td><td>O(H²×W²) = O(n⁴)</td><td>O(n⁴)</td><td>1,048,576</td><td>Demos / teaching only</td></tr>
-        <tr><td><strong>Sliding-Window Conv</strong> <span class="badge">USED IN REPORT</span></td><td><strong>O(H×W×k²) = O(n²k²)</strong></td><td><strong>O(n²)</strong></td><td><strong>9,216</strong></td><td>All practical CNNs (k ≤ 11)</td></tr>
-        <tr><td>FFT-based Conv</td><td>O(H×W×log(HW)) = O(n² log n)</td><td>O(n² log n)</td><td>32,768</td><td>Large kernels (k &gt; 15)</td></tr>
+        <tr><td style="color:#C62828;font-weight:600">🔴 Brute Force</td><td>O(n⁴)</td><td style="color:#C62828;font-weight:700">4,096</td><td style="color:#C62828">1,048,576</td><td>Teaching only</td></tr>
+        <tr style="background:#F0FFF4"><td style="color:#1B5E20;font-weight:600">🟢 Sliding-Window <span class="badge">Used in CNNs</span></td><td><strong>O(n²k²)</strong></td><td style="color:#1B5E20;font-weight:700">576</td><td style="color:#1B5E20"><strong>9,216</strong></td><td>All CNNs (k ≤ 11)</td></tr>
+        <tr><td style="color:#1A237E;font-weight:600">🔵 FFT-Based</td><td>O(n² log n)</td><td style="color:#1A237E;font-weight:700">384 (complex ops)</td><td style="color:#1A237E">32,768</td><td>Large kernels only (k &gt; 15)</td></tr>
       </tbody>
     </table>
+    </div>
     <div class="note-box orange" style="margin-top:14px">
-      <strong>⚠️ Common Misconception:</strong> FFT convolution is NOT always faster! For small kernels (k=3,5,7) used in CNNs, the overhead of computing FFTs makes it <em>slower</em> than direct sliding-window convolution. FFT wins only when the kernel is large enough that its O(n² log n) cost beats O(n²k²), i.e., when k² &gt; log(n²).
+      <strong>⚠️ Common Misconception:</strong> FFT convolution is NOT always faster! For small kernels (k=3,5,7) used in CNNs, the overhead of computing FFTs makes it <em>slower</em> in practice despite lower op count. FFT wins only when k² &gt; log(n²). For our 8×8 example, FFT shows ~384 ops vs Standard's 576 — but the constant factor from FFT's complex arithmetic erases that advantage. Standard conv wins for all CNN-scale kernels.
     </div>
   </div>
 </div>
@@ -788,6 +966,417 @@ function nextPipelineStep(){
 function resetPipeline(){ pStep=0; drawPipeline(); document.getElementById('pipelineInfo').textContent='Press Next Step to begin the CNN pipeline walkthrough.'; document.getElementById('pipelineProgress').style.width='0%'; }
 
 // ======================= COMPLEXITY =======================
+
+const EX_IMAGE = [
+  [3,7,2,8,1,5,9,4],
+  [6,1,5,3,7,2,8,0],
+  [2,8,4,6,0,9,3,7],
+  [9,3,7,1,5,4,6,2],
+  [4,6,0,9,3,7,1,8],
+  [1,5,8,2,6,0,4,3],
+  [7,2,3,5,8,1,0,6],
+  [0,4,6,1,2,8,7,5]
+];
+const EX_KERNEL = [[1,0,-1],[1,0,-1],[1,0,-1]];
+
+// ─── ANIMATION STATE ───
+let animMethod = 'brute';
+let animSpeed = 350;
+let animTimer = null;
+let animRunning = false;
+let animSteps = [];
+let animIdx = 0;
+let animOutput = Array.from({length:6},()=>Array(6).fill(null));
+
+const METHOD_INFO = {
+  brute: {
+    color:'#C62828', bg:'#FFF1F0', border:'#FFCDD2',
+    title:'🔴 Brute Force — O(n⁴)',
+    desc:`<strong>How it works:</strong> For every possible output position (6×6 = 36), Brute Force tries <em>every possible sub-region</em> of the input — checking all n² = 64 positions instead of just the correct sliding-window position. This is the naïve approach with no exploitation of the sliding structure.<br><br><strong>Why O(n⁴)?</strong> n² output positions × n² candidate positions to check each = n⁴ total. For n=8: 64 × 64 = <strong>4,096 ops</strong>. The animation shows it redundantly scanning wrong sub-regions (red flashes) before computing the correct one.`,
+    derivation:`<strong>Complexity Derivation:</strong><br>
+      &bull; Outer loops: over all output cells → (n−k+1)² positions → ~n² for large n<br>
+      &bull; Middle loops: brute force also scans candidate sub-images → another n² factor<br>
+      &bull; Inner loops: k×k multiply-adds for each candidate<br>
+      &bull; Total: n² × n² × k² ≈ <strong>O(n⁴)</strong> (k² absorbed as constant for fixed kernel)<br>
+      &bull; For n=8: 8⁴ = <strong>4,096 operations</strong>`
+  },
+  standard: {
+    color:'#1B5E20', bg:'#F0FFF4', border:'#C8E6C9',
+    title:'🟢 Standard Sliding-Window — O(n²k²)',
+    desc:`<strong>How it works:</strong> Place the kernel at each valid output position exactly once (36 positions for 6×6 output). At each position, do exactly k²=9 multiply-add operations. No redundancy — the kernel slides systematically, one step at a time.<br><br><strong>Why O(n²k²)?</strong> n² output positions × k² operations each = n²k². For n=8, k=3: 36 × 9 = <strong>576 ops</strong> — 7× fewer than brute force. The animation highlights exactly the 3×3 window active at each step.`,
+    derivation:`<strong>Complexity Derivation:</strong><br>
+      &bull; Output cells: (n−k+1)² ≈ n² positions (for large n)<br>
+      &bull; Per output cell: exactly k² multiply-add operations<br>
+      &bull; No wasted work — each input pixel read at most k² times<br>
+      &bull; Total: <strong>O(n²k²)</strong><br>
+      &bull; For n=8, k=3: 36 × 9 = <strong>576 operations</strong> ✅`
+  },
+  fft: {
+    color:'#1A237E', bg:'#EEF3FF', border:'#C8D0F0',
+    title:'🔵 FFT-Based Convolution — O(n² log n)',
+    desc:`<strong>How it works:</strong> Instead of sliding a kernel, FFT converts the entire image to the frequency domain, multiplies element-wise with the kernel's FFT, then inverse-transforms back. In frequency space, convolution becomes point-wise multiplication — much cheaper than scanning.<br><br><strong>Why O(n² log n)?</strong> The FFT of an n×n image costs O(n² log n). Kernel size disappears — cost is only proportional to image size and log(n). For n=8: ~384 ops — but each is a complex multiplication with higher constant factor.`,
+    derivation:`<strong>Complexity Derivation:</strong><br>
+      &bull; Forward FFT of image: O(n² log n²) = O(2n² log n) = O(n² log n)<br>
+      &bull; Forward FFT of kernel (padded): O(n² log n)<br>
+      &bull; Pointwise complex multiply: O(n²)<br>
+      &bull; Inverse FFT: O(n² log n)<br>
+      &bull; Total: 3 × O(n² log n) = <strong>O(n² log n)</strong><br>
+      &bull; For n=8: 64 × log₂(64) = 64 × 6 = <strong>384 complex ops</strong>`
+  }
+};
+
+function selectMethod(method) {
+  animMethod = method;
+  stopMatrixAnim();
+  animIdx = 0;
+  animSteps = [];
+  animRunning = false;
+  document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+method).classList.add('active');
+  const info = METHOD_INFO[method];
+  document.getElementById('methodDesc').innerHTML = `<strong>${info.title}</strong><br>${info.desc}`;
+  document.getElementById('methodDesc').className = 'note-box ' + (method==='brute'?'orange':method==='standard'?'green':'blue');
+  const deriv = document.getElementById('complexityDerivation');
+  deriv.innerHTML = info.derivation;
+  deriv.style.cssText = `margin-top:14px;border-radius:10px;padding:14px 18px;border:2px solid ${info.border};background:${info.bg};font-size:.84rem;line-height:1.75;color:var(--navy)`;
+  document.getElementById('animPlayBtn').textContent = '▶ Play Animation';
+  document.getElementById('animInfo').textContent = 'Press Play to start the animation.';
+  document.getElementById('animProgress').style.width = '0%';
+  document.getElementById('animOpCount').textContent = '0 ops';
+  document.getElementById('animStepLabel').textContent = 'Step 0';
+  document.getElementById('animFormula').textContent = 'O[i][j] = Σ Σ I[i+m][j+n] × K[m][n]';
+  document.getElementById('fftPanels').style.display = method==='fft' ? 'flex' : 'none';
+  animOutput = Array.from({length:6},()=>Array(6).fill(null));
+  renderExampleImage();
+  renderExampleOutput();
+}
+
+function setAnimSpeed(ms) {
+  animSpeed = ms;
+  document.getElementById('animSpeedSlider').value = ms;
+  document.getElementById('animSpeedLabel').textContent = ms + 'ms';
+  if(animRunning) { stopMatrixAnim(); startMatrixAnim(); }
+}
+
+function buildAnimSteps() {
+  animSteps = [];
+  if(animMethod === 'brute') {
+    // Brute force: for each output cell, scan all n² sub-regions first (wasteful), then do correct one
+    for(let oi=0;oi<6;oi++) for(let oj=0;oj<6;oj++) {
+      // show 3 "wrong" scans to illustrate brute force redundancy
+      for(let si=0;si<2;si++) {
+        const ri = Math.floor(Math.random()*6), rj = Math.floor(Math.random()*6);
+        const cells = [];
+        for(let m=0;m<3;m++) for(let n=0;n<3;n++) cells.push([ri+m,rj+n]);
+        animSteps.push({type:'brute-scan',oi,oj,ri,rj,cells,
+          formula:`Checking sub-region at (${ri},${rj})… wrong position for output O[${oi}][${oj}]`,
+          label:`Brute Force: scanning candidate sub-region (${ri},${rj}) for output O[${oi}][${oj}]`});
+      }
+      // correct computation
+      const calcCells = [];
+      for(let m=0;m<3;m++) for(let n=0;n<3;n++) calcCells.push([oi+m,oj+n]);
+      let sum=0, parts=[];
+      for(let m=0;m<3;m++) for(let n=0;n<3;n++){
+        const v=EX_IMAGE[oi+m][oj+n]*EX_KERNEL[m][n];
+        sum+=v;
+        if(EX_KERNEL[m][n]!==0) parts.push(`${EX_IMAGE[oi+m][oj+n]}×${EX_KERNEL[m][n]}`);
+      }
+      animSteps.push({type:'compute',oi,oj,cells:calcCells,sum,
+        formula:`O[${oi}][${oj}] = ${parts.join(' + ')} = ${sum}`,
+        label:`Computing O[${oi}][${oj}] at correct position`});
+    }
+  } else if(animMethod === 'standard') {
+    // Standard: each output cell, one kernel placement, k² ops shown
+    for(let oi=0;oi<6;oi++) for(let oj=0;oj<6;oj++) {
+      const calcCells = [];
+      for(let m=0;m<3;m++) for(let n=0;n<3;n++) calcCells.push([oi+m,oj+n]);
+      let sum=0, parts=[];
+      for(let m=0;m<3;m++) for(let n=0;n<3;n++){
+        const v=EX_IMAGE[oi+m][oj+n]*EX_KERNEL[m][n];
+        sum+=v;
+        if(EX_KERNEL[m][n]!==0) parts.push(`I[${oi+m}][${oj+n}](${EX_IMAGE[oi+m][oj+n]})×K[${m}][${n}](${EX_KERNEL[m][n]})`);
+      }
+      animSteps.push({type:'compute',oi,oj,cells:calcCells,sum,
+        formula:`O[${oi}][${oj}] = ${parts.join(' + ')} = ${sum}`,
+        label:`Sliding kernel to position (${oi},${oj}) → 9 multiply-adds`});
+    }
+  } else {
+    // FFT: show phases
+    const phases = [
+      {type:'fft-phase',phase:'forward-img',label:'Phase 1/4: Forward FFT of 8×8 image',
+        formula:'FFT(Image): transform all 64 pixel values → 64 complex frequency coefficients  [O(n² log n)]',
+        cells: EX_IMAGE.flatMap((r,i)=>r.map((_,j)=>[i,j]))},
+      {type:'fft-phase',phase:'forward-ker',label:'Phase 2/4: Forward FFT of kernel (zero-padded to 8×8)',
+        formula:'FFT(Kernel): pad 3×3 kernel to 8×8, transform → 64 complex frequency coefficients  [O(n² log n)]',
+        cells: [[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]]},
+      {type:'fft-phase',phase:'multiply',label:'Phase 3/4: Pointwise complex multiplication in frequency domain',
+        formula:'Ĝ[u,v] = F̂[u,v] × Ĥ[u,v]  for each of 64 frequency bins  [O(n²)] — convolution = multiplication!',
+        cells: EX_IMAGE.flatMap((r,i)=>r.map((_,j)=>[i,j]))},
+      {type:'fft-phase',phase:'inverse',label:'Phase 4/4: Inverse FFT → real-space output',
+        formula:'Output = IFFT(Ĝ)  [O(n² log n)] → extract valid 6×6 region from result',
+        cells: EX_IMAGE.flatMap((r,i)=>r.map((_,j)=>[i,j]))}
+    ];
+    // after phases, show output cells one by one
+    animSteps.push(...phases);
+    for(let oi=0;oi<6;oi++) for(let oj=0;oj<6;oj++){
+      let sum=0;
+      for(let m=0;m<3;m++) for(let n=0;n<3;n++) sum+=EX_IMAGE[oi+m][oj+n]*EX_KERNEL[m][n];
+      animSteps.push({type:'fft-output',oi,oj,sum,
+        formula:`Extracting result O[${oi}][${oj}] = ${sum} from inverse FFT`,
+        label:`Reading output cell (${oi},${oj}) from IFFT result`});
+    }
+  }
+}
+
+function clearAnimHighlights() {
+  for(let i=0;i<8;i++) for(let j=0;j<8;j++){
+    const el=document.getElementById(`exi_${i}_${j}`);
+    if(el) el.classList.remove('anim-input','anim-brute','anim-kernel','anim-fft');
+  }
+}
+
+function renderExampleOutput() {
+  const el=document.getElementById('exOutput');
+  if(!el) return;
+  el.innerHTML='';
+  el.style.gridTemplateColumns='repeat(6,38px)';
+  for(let i=0;i<6;i++) for(let j=0;j<6;j++){
+    const c=document.createElement('div');
+    c.className='img-cell';
+    c.id=`exo_${i}_${j}`;
+    const v=animOutput[i][j];
+    if(v!==null){
+      c.textContent=v;
+      c.style.background=v>0?'#C8E6C9':v<0?'#FFCDD2':'#F5F5F5';
+      c.style.color=v>0?'#1B5E20':v<0?'#C62828':'#666';
+      c.classList.add('anim-done');
+    } else {
+      c.textContent='';
+      c.style.background='#F4F6FF';
+      c.style.color='#ccc';
+    }
+    el.appendChild(c);
+  }
+}
+
+function applyAnimStep(step) {
+  clearAnimHighlights();
+  const totalSteps = animSteps.length;
+  const pct = Math.round(((animIdx)/totalSteps)*100);
+  document.getElementById('animProgress').style.width = pct+'%';
+
+  if(step.type==='brute-scan') {
+    step.cells.forEach(([i,j])=>{
+      const el=document.getElementById(`exi_${i}_${j}`);
+      if(el) el.classList.add('anim-brute');
+    });
+    const totalOps = animIdx*2; // approximate
+    document.getElementById('animOpCount').textContent = (animIdx+1)+' ops (wasted scan)';
+    document.getElementById('animStepLabel').textContent = step.label;
+    document.getElementById('animFormula').textContent = step.formula;
+    document.getElementById('animInfo').textContent = `🔴 Brute Force scanning wrong sub-region — these ${step.cells.length} multiplications are wasted! This is why it's O(n⁴).`;
+  }
+  else if(step.type==='compute') {
+    step.cells.forEach(([i,j])=>{
+      const el=document.getElementById(`exi_${i}_${j}`);
+      if(el) el.classList.add(animMethod==='brute'?'anim-input':'anim-kernel');
+    });
+    // Highlight kernel cells
+    for(let m=0;m<3;m++) for(let n=0;n<3;n++){
+      const el=document.getElementById(`exk_${m}_${n}`);
+      if(el) el.style.transform='scale(1.1)';
+      setTimeout(()=>{if(el)el.style.transform='';},animSpeed*0.8);
+    }
+    animOutput[step.oi][step.oj] = step.sum;
+    renderExampleOutput();
+    const oEl=document.getElementById(`exo_${step.oi}_${step.oj}`);
+    if(oEl) { oEl.classList.add('anim-output'); setTimeout(()=>oEl.classList.remove('anim-output'),400); }
+    const doneCount = animOutput.flat().filter(v=>v!==null).length;
+    document.getElementById('animOpCount').textContent = doneCount+' cells done / '+
+      (animMethod==='brute'? Math.round(animIdx*2.5)+' total ops':''+doneCount*9+' multiply-adds');
+    document.getElementById('animStepLabel').textContent = step.label;
+    document.getElementById('animFormula').textContent = step.formula;
+    document.getElementById('animInfo').textContent =
+      animMethod==='standard'
+        ? `🟢 Kernel placed exactly once at (${step.oi},${step.oj}). 9 multiply-adds → O[${step.oi}][${step.oj}] = ${step.sum}. Total so far: ${doneCount*9} ops.`
+        : `🔴 Finally computing correct output O[${step.oi}][${step.oj}] = ${step.sum} after brute-force scan.`;
+  }
+  else if(step.type==='fft-phase') {
+    step.cells.forEach(([i,j])=>{
+      const el=document.getElementById(`exi_${i}_${j}`);
+      if(el) el.classList.add('anim-fft');
+    });
+    document.getElementById('animStepLabel').textContent = step.label;
+    document.getElementById('animFormula').textContent = step.formula;
+    document.getElementById('animInfo').textContent = `🔵 FFT: ${step.label}`;
+    drawFFTCanvas(step.phase);
+    document.getElementById('fftPhaseLabel').textContent = step.phase.replace('-',' ').toUpperCase();
+    document.getElementById('animOpCount').textContent = ({
+      'forward-img':'O(n² log n) ops','forward-ker':'O(n² log n) ops',
+      'multiply':'O(n²) ops','inverse':'O(n² log n) ops'
+    })[step.phase]||'';
+  }
+  else if(step.type==='fft-output') {
+    animOutput[step.oi][step.oj] = step.sum;
+    renderExampleOutput();
+    const oEl=document.getElementById(`exo_${step.oi}_${step.oj}`);
+    if(oEl){oEl.classList.add('anim-output');setTimeout(()=>oEl.classList.remove('anim-output'),400);}
+    const doneCount=animOutput.flat().filter(v=>v!==null).length;
+    document.getElementById('animStepLabel').textContent=step.label;
+    document.getElementById('animFormula').textContent=step.formula;
+    document.getElementById('animOpCount').textContent=doneCount+'/36 output cells extracted';
+    document.getElementById('animInfo').textContent=`🔵 Extracting O[${step.oi}][${step.oj}]=${step.sum} from IFFT result. No per-cell computation needed — all 36 values come free from the single IFFT!`;
+  }
+}
+
+function drawFFTCanvas(phase) {
+  const canvas=document.getElementById('fftCanvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,160,160);
+  const cols=['forward-img','forward-ker','multiply','inverse'];
+  const phaseIdx=cols.indexOf(phase);
+  for(let i=0;i<8;i++) for(let j=0;j<8;j++){
+    const v=EX_IMAGE[i][j]/9;
+    let hue=240, sat=60, lum;
+    if(phase==='forward-img'||phase==='forward-ker') {
+      hue=220; sat=80; lum=Math.round(20+v*60);
+    } else if(phase==='multiply') {
+      hue=180+Math.random()*60; sat=90; lum=Math.round(30+v*50);
+    } else {
+      hue=120; sat=70; lum=Math.round(25+v*55);
+    }
+    ctx.fillStyle=`hsl(${hue},${sat}%,${lum}%)`;
+    ctx.fillRect(j*20,i*20,19,19);
+    ctx.fillStyle='rgba(255,255,255,.5)';
+    ctx.font='7px monospace';
+    ctx.fillText(EX_IMAGE[i][j],j*20+5,i*20+12);
+  }
+}
+
+function stepMatrixAnim() {
+  if(!animSteps.length) buildAnimSteps();
+  if(animIdx>=animSteps.length){ finishMatrixAnim(); return; }
+  applyAnimStep(animSteps[animIdx]);
+  animIdx++;
+}
+
+function startMatrixAnim() {
+  if(!animSteps.length) buildAnimSteps();
+  animRunning = true;
+  document.getElementById('animPlayBtn').textContent = '⏸ Pause';
+  animTimer = setInterval(()=>{
+    if(animIdx>=animSteps.length){ finishMatrixAnim(); return; }
+    applyAnimStep(animSteps[animIdx]);
+    animIdx++;
+  }, animSpeed);
+}
+
+function stopMatrixAnim() {
+  clearInterval(animTimer); animTimer=null; animRunning=false;
+}
+
+function toggleMatrixAnim() {
+  if(animRunning){ stopMatrixAnim(); document.getElementById('animPlayBtn').textContent='▶ Resume'; }
+  else { startMatrixAnim(); }
+}
+
+function resetMatrixAnim() {
+  stopMatrixAnim();
+  animIdx=0; animSteps=[];
+  animOutput=Array.from({length:6},()=>Array(6).fill(null));
+  clearAnimHighlights();
+  renderExampleOutput();
+  document.getElementById('animPlayBtn').textContent='▶ Play Animation';
+  document.getElementById('animProgress').style.width='0%';
+  document.getElementById('animOpCount').textContent='0 ops';
+  document.getElementById('animStepLabel').textContent='Step 0';
+  document.getElementById('animFormula').textContent='O[i][j] = Σ Σ I[i+m][j+n] × K[m][n]';
+  document.getElementById('animInfo').textContent='Press Play to start the animation.';
+  if(document.getElementById('fftCanvas')){ const c=document.getElementById('fftCanvas'); c.getContext('2d').clearRect(0,0,160,160); }
+}
+
+function finishMatrixAnim() {
+  stopMatrixAnim();
+  const info=METHOD_INFO[animMethod];
+  document.getElementById('animPlayBtn').textContent='▶ Play Again';
+  document.getElementById('animProgress').style.width='100%';
+  const totals={brute:4096,standard:576,fft:384};
+  document.getElementById('animOpCount').textContent=totals[animMethod].toLocaleString()+' total ops';
+  document.getElementById('animInfo').textContent=
+    animMethod==='brute'?`✅ Brute Force complete: 4,096 total ops. Notice how wasteful the redundant scans were — that's exactly why O(n⁴) is impractical!`:
+    animMethod==='standard'?`✅ Standard Conv complete: 576 ops (9 per output cell × 36 cells). 7× fewer than Brute Force — this is the algorithm all real CNNs use!`:
+    `✅ FFT Conv complete: ~384 complex ops — kernel size didn't matter at all! But remember: FFT ops are complex multiplications with higher constant factor, so for small kernels, Standard Conv still wins in practice.`;
+  animSteps=[]; animIdx=0;
+}
+
+function renderExampleImage() {
+  const imgEl = document.getElementById('exImg');
+  if(!imgEl) return;
+  imgEl.innerHTML = '';
+  imgEl.style.gridTemplateColumns = 'repeat(8,38px)';
+  const maxVal = 9;
+  EX_IMAGE.forEach((row, i) => {
+    row.forEach((v, j) => {
+      const c = document.createElement('div');
+      c.className = 'img-cell';
+      c.id = `exi_${i}_${j}`;
+      const gray = Math.round((v / maxVal) * 200);
+      const textColor = gray > 120 ? '#0F1C4D' : '#fff';
+      c.style.background = `rgb(${gray+30},${gray+40},${gray+80})`;
+      c.style.color = textColor;
+      c.textContent = v;
+      imgEl.appendChild(c);
+    });
+  });
+  const kEl = document.getElementById('exKernel');
+  if(!kEl) return;
+  kEl.innerHTML = '';
+  kEl.style.gridTemplateColumns = 'repeat(3,38px)';
+  const kColors = {'-1':'#FFCDD2','0':'#F5F5F5','1':'#C8E6C9'};
+  EX_KERNEL.forEach((row,ri) => row.forEach((v,ci) => {
+    const c = document.createElement('div');
+    c.className = 'img-cell';
+    c.id = `exk_${ri}_${ci}`;
+    c.style.background = kColors[v] || '#eee';
+    c.style.color = '#0F1C4D';
+    c.style.transition='transform .2s';
+    c.textContent = v;
+    kEl.appendChild(c);
+  }));
+}
+
+function renderIterBars() {
+  const n = 8, k = 3;
+  const brute = n * n * n * n;
+  const standard = n * n * k * k;
+  const fft = Math.round(n * n * Math.log2(n * n));
+  const mx = brute;
+  const bars = [
+    { label:'🔴 Brute Force', val:brute, color:'#C62828', desc:`n⁴ = 8⁴ = ${brute.toLocaleString()} ops` },
+    { label:'🟢 Standard Conv', val:standard, color:'#1B5E20', desc:`n²·k² = 64×9 = ${standard.toLocaleString()} ops` },
+    { label:'🔵 FFT-Based', val:fft, color:'#1A237E', desc:`n²·log₂(n²) = 64×6 ≈ ${fft.toLocaleString()} ops` }
+  ];
+  const wrap = document.getElementById('iterBars');
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  bars.forEach(b => {
+    const pct = Math.max(2, (b.val / mx) * 100);
+    const row = document.createElement('div');
+    row.className = 'iter-bar-row';
+    row.innerHTML = `
+      <div class="iter-bar-label" style="color:${b.color}">${b.label}</div>
+      <div class="iter-bar-track">
+        <div class="iter-bar-fill" style="background:${b.color};width:0%">${b.val <= 600 ? '' : b.val.toLocaleString()}</div>
+      </div>
+      <div class="iter-count" style="color:${b.color}">${b.val.toLocaleString()} ops</div>
+    `;
+    wrap.appendChild(row);
+    const fill = row.querySelector('.iter-bar-fill');
+    requestAnimationFrame(() => setTimeout(() => { fill.style.width = pct + '%'; }, 80));
+  });
+}
+
 function updateComplexity(){
   const n=parseInt(document.getElementById('nSlider').value);
   const k=3;
@@ -798,6 +1387,7 @@ function updateComplexity(){
   const mx=Math.max(brute,standard,fft,1);
   const maxH=150;
   const chart=document.getElementById('complexityChart');
+  chart.style.cssText='display:flex;align-items:flex-end;gap:32px;height:200px;padding:24px 0 0;flex-wrap:wrap;';
   chart.innerHTML='';
   const bars=[
     {label:'Brute Force',    big:'O(n⁴)',      val:brute,    color:'#C62828'},
@@ -805,20 +1395,21 @@ function updateComplexity(){
     {label:'FFT Conv',       big:'O(n² log n)',val:fft,      color:'#1A237E'}
   ];
   bars.forEach(b=>{
-    const h=Math.max(5,Math.round((b.val/mx)*maxH));
+    const h=Math.max(6,Math.round((b.val/mx)*maxH));
     const g=document.createElement('div');
     g.className='bar-group';
     const bar=document.createElement('div');
     bar.className='bar';
-    bar.style.cssText=`height:${h}px;background:${b.color};width:52px;`;
+    bar.style.cssText=`height:${h}px;background:${b.color};width:60px;`;
     bar.setAttribute('data-val', b.val.toLocaleString());
     const lbl=document.createElement('div');
     lbl.className='bar-label';
-    lbl.innerHTML=`<strong>${b.big}</strong>${b.label}`;
+    lbl.innerHTML=`<strong>${b.big}</strong>${b.label}<br><span style="color:${b.color};font-size:.7rem">${b.val.toLocaleString()}</span>`;
     g.appendChild(bar); g.appendChild(lbl);
     chart.appendChild(g);
   });
-  document.getElementById('complexityFormula').textContent=`n=${n}: Brute = ${brute.toLocaleString()} ops | Standard (k=3) = ${standard.toLocaleString()} ops | FFT ≈ ${fft.toLocaleString()} ops`;
+  const speedup = Math.round(brute/standard);
+  document.getElementById('complexityFormula').textContent=`n=${n}: Brute = ${brute.toLocaleString()} ops | Standard (k=3) = ${standard.toLocaleString()} ops | FFT ≈ ${fft.toLocaleString()} ops | Standard is ${speedup.toLocaleString()}× faster than Brute`;
 }
 
 // ======================= KERNEL EXPLORER =======================
@@ -866,6 +1457,178 @@ function resetKernelExplorer(){
   document.getElementById('kernelInfo').textContent='Select a kernel and press Apply Kernel.';
 }
 
+// ======================= GROWTH CURVE GRAPH =======================
+function drawGrowthGraph() {
+  const canvas = document.getElementById('growthCanvas');
+  if (!canvas) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.offsetWidth || 700;
+  const H = Math.round(W * 400 / 700);
+  canvas.width  = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const N_MAX = 25, k = 3;
+  const PAD = { top: 36, right: 28, bottom: 56, left: 72 };
+  const gW = W - PAD.left - PAD.right;
+  const gH = H - PAD.top  - PAD.bottom;
+
+  // Build data
+  const ns = Array.from({length: N_MAX}, (_, i) => i + 1);
+  const data = {
+    brute:    ns.map(n => n**4),
+    standard: ns.map(n => n*n*k*k),
+    fft:      ns.map(n => n <= 1 ? 0 : Math.round(n*n * Math.log2(n*n)))
+  };
+  const maxY = data.brute[N_MAX - 1]; // 25^4 = 390,625
+
+  // helpers
+  const xPos = n  => PAD.left + ((n - 1) / (N_MAX - 1)) * gW;
+  const yPos = v  => PAD.top  + gH - (v / maxY) * gH;
+
+  // ── background ──────────────────────────────────
+  ctx.fillStyle = '#F8FAFF';
+  ctx.beginPath(); ctx.roundRect(0, 0, W, H, 10); ctx.fill();
+
+  // ── grid lines ──────────────────────────────────
+  ctx.strokeStyle = '#DDE4F5'; ctx.lineWidth = 1;
+  const yTicks = [0, 0.25, 0.5, 0.75, 1.0];
+  yTicks.forEach(t => {
+    const y = PAD.top + gH * (1 - t);
+    ctx.beginPath(); ctx.moveTo(PAD.left, y); ctx.lineTo(PAD.left + gW, y); ctx.stroke();
+    const val = Math.round(t * maxY);
+    ctx.fillStyle = '#8892B5'; ctx.font = `${Math.round(W*0.016)}px IBM Plex Mono, monospace`;
+    ctx.textAlign = 'right';
+    ctx.fillText(val >= 1000 ? (val/1000).toFixed(0)+'k' : val, PAD.left - 7, y + 4);
+  });
+
+  // x-axis ticks
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#8892B5';
+  for (let n = 1; n <= N_MAX; n += 2) {
+    const x = xPos(n);
+    ctx.beginPath(); ctx.strokeStyle = '#DDE4F5'; ctx.lineWidth = 1;
+    ctx.moveTo(x, PAD.top); ctx.lineTo(x, PAD.top + gH); ctx.stroke();
+    ctx.fillText(n, x, PAD.top + gH + 18);
+  }
+
+  // ── axis labels ──────────────────────────────────
+  ctx.fillStyle = '#4B5280'; ctx.textAlign = 'center';
+  ctx.font = `600 ${Math.round(W*0.019)}px DM Sans, sans-serif`;
+  ctx.fillText('Image size  n  (n×n pixels)', PAD.left + gW / 2, H - 6);
+  ctx.save();
+  ctx.translate(14, PAD.top + gH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Operations', 0, 0);
+  ctx.restore();
+
+  // ── n=8 reference line ───────────────────────────
+  const x8 = xPos(8);
+  ctx.setLineDash([6, 4]); ctx.strokeStyle = '#F5A623'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x8, PAD.top); ctx.lineTo(x8, PAD.top + gH); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#F5A623'; ctx.font = `bold ${Math.round(W*0.017)}px DM Sans, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('n=8 example', x8, PAD.top - 6);
+
+  // ── draw curves ─────────────────────────────────
+  const curves = [
+    { key:'fft',      color:'#1A237E', dash:[],    label:'FFT O(n²logn)',     lw:2.5 },
+    { key:'standard', color:'#1B5E20', dash:[],    label:'Std O(n²k²)',       lw:2.5 },
+    { key:'brute',    color:'#C62828', dash:[],    label:'Brute O(n⁴)',       lw:3   }
+  ];
+  curves.forEach(({ key, color, dash, lw }) => {
+    const vals = data[key];
+    ctx.beginPath();
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.setLineDash(dash);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    vals.forEach((v, i) => {
+      const x = xPos(i + 1), y = yPos(v);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // dots at each n
+    vals.forEach((v, i) => {
+      const x = xPos(i + 1), y = yPos(v);
+      ctx.beginPath();
+      ctx.arc(x, y, lw + 1.2, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill();
+      ctx.strokeStyle = 'white'; ctx.lineWidth = 1.2; ctx.stroke();
+    });
+  });
+
+  // ── axis border ──────────────────────────────────
+  ctx.strokeStyle = '#C8D0F0'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(PAD.left, PAD.top); ctx.lineTo(PAD.left, PAD.top + gH);
+  ctx.lineTo(PAD.left + gW, PAD.top + gH); ctx.stroke();
+
+  // store for tooltip
+  canvas._data = data; canvas._ns = ns;
+  canvas._xPos = xPos; canvas._yPos = yPos;
+  canvas._PAD = PAD; canvas._gW = gW; canvas._gH = gH;
+  canvas._maxY = maxY; canvas._dpr = dpr;
+}
+
+function setupGrowthTooltip() {
+  const canvas = document.getElementById('growthCanvas');
+  const tooltip = document.getElementById('growthTooltip');
+  if (!canvas || !tooltip) return;
+
+  function onMove(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.offsetWidth / (canvas.width / (canvas._dpr||1));
+    const mx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const { _data, _ns, _xPos, _PAD, _gW } = canvas;
+    if (!_data) return;
+
+    const n = Math.max(1, Math.min(25, Math.round(1 + (mx - _PAD.left) / _gW * 24)));
+    const i = n - 1;
+    const brute    = _data.brute[i];
+    const standard = _data.standard[i];
+    const fft      = _data.fft[i];
+
+    tooltip.innerHTML =
+      `<span style="color:#F5A623;font-weight:700">n = ${n}  (${n}×${n} image)</span>\n` +
+      `<span style="color:#FF8A80">🔴 Brute:    ${brute.toLocaleString()} ops</span>\n` +
+      `<span style="color:#69F0AE">🟢 Standard: ${standard.toLocaleString()} ops</span>\n` +
+      `<span style="color:#82B1FF">🔵 FFT:      ${fft.toLocaleString()} ops</span>\n` +
+      `<span style="color:#ccc;font-size:.72rem">Brute is ${Math.round(brute/standard)}× more than Standard</span>`;
+    tooltip.style.display = 'block';
+    tooltip.style.whiteSpace = 'pre';
+
+    // position tooltip
+    let tx = _xPos(n) * (canvas.offsetWidth / (canvas.width / (canvas._dpr||1))) + 14;
+    const ty = 30;
+    if (tx + 220 > canvas.offsetWidth) tx = _xPos(n) * (canvas.offsetWidth / (canvas.width / (canvas._dpr||1))) - 200;
+    tooltip.style.left = tx + 'px';
+    tooltip.style.top  = ty + 'px';
+  }
+  canvas.addEventListener('mousemove', onMove);
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); onMove(e); }, { passive: false });
+  canvas.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+  canvas.addEventListener('touchend',   () => { tooltip.style.display = 'none'; });
+}
+
+function downloadGrowthGraph() {
+  drawGrowthGraph(); // re-draw fresh
+  const canvas = document.getElementById('growthCanvas');
+  // Add white background for download
+  const tmp = document.createElement('canvas');
+  tmp.width = canvas.width; tmp.height = canvas.height;
+  const tc = tmp.getContext('2d');
+  tc.fillStyle = '#ffffff'; tc.fillRect(0,0,tmp.width,tmp.height);
+  tc.drawImage(canvas,0,0);
+  const link = document.createElement('a');
+  link.download = 'complexity_growth_graph.png';
+  link.href = tmp.toDataURL('image/png');
+  link.click();
+}
+
 // ======================= INIT =======================
 buildInputGrids();
 initConv();
@@ -876,6 +1639,11 @@ updateComplexity();
 loadKernel();
 makeMatrix('explorerInput',EXPLORER_IN,5,5);
 makeMatrix('explorerOutput',Array(3).fill(null).map(()=>Array(3).fill('')),3,3);
+// Complexity example
+selectMethod('brute');
+renderIterBars();
+setTimeout(() => { drawGrowthGraph(); setupGrowthTooltip(); }, 100);
+window.addEventListener('resize', drawGrowthGraph);
 </script>
 </body>
 </html>
